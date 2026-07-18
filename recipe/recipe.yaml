@@ -20,12 +20,12 @@ build:
   script:
     - cd src
     - if: unix
-      then: go-licenses save ./cmd/wishlist --save_path ../library_licenses
-      else: go-licenses save ./cmd/wishlist --save_path ../library_licenses --ignore github.com/mattn/go-localereader
-    - if: unix
-      then: go build -v -o $PREFIX/bin/wishlist -ldflags="-s -w" ./cmd/wishlist
-      else: go build -v -o %LIBRARY_BIN%\wishlist.exe -ldflags="-s" ./cmd/wishlist
-
+      then:
+        - go-licenses save ./cmd/wishlist --save_path ../library_licenses
+        - go build -v -o $PREFIX/bin/wishlist -ldflags="-s -w" ./cmd/wishlist
+      else:
+        - go-licenses save ./cmd/wishlist --save_path ../library_licenses --ignore github.com/mattn/go-localereader
+        - go build -v -o %LIBRARY_BIN%\wishlist.exe -ldflags="-s" ./cmd/wishlist
 requirements:
   build:
     - ${{ compiler("go-nocgo") }}
